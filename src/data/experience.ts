@@ -184,7 +184,7 @@ export const experience: Role[] = [
     start: '2006-07',
     end: '2012-12',
     track: 'military',
-    role: 'Platoon Sergeant',
+    role: '3rd Sergeant',
     highlights: [
       'Led small teams in more than 30 missions and accumulated over 500 hours as a flight mechanic on helicopter models in the Brazilian Amazon.',
     ],

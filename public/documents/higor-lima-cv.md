@@ -103,7 +103,7 @@ Experienced in data transformation, analytics, data quality, data governance, me
 
 - Supported quality engineering for truck structural components and assembly, including dimensional analysis, statistical control, and technical documentation.
 
-### Brazilian Army — Platoon Sergeant
+### Brazilian Army — 3rd Sergeant
 
 **July 2006 – December 2012** · Manaus, Amazonas, Brazil
 
