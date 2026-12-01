@@ -1,7 +1,8 @@
 import { profile } from './profile';
 import { experience, shortRole } from './experience';
 import { education } from './education';
-import { certifications, languages, skillGroups } from './skills';
+import { languages, skillGroups } from './skills';
+import { certificationMeta, certifications } from './certifications';
 import { storyIntro } from './story';
 import { aiWorkflow, decisions, goldenTest, missions, proposals, talks } from './contributions';
 
@@ -45,7 +46,12 @@ export const knowledge: KnowledgeChunk[] = [
     text: `${item.qualification} at ${item.institution}, ${item.dates}.`,
     href: '/experience/#education',
   })),
-  { kind: 'certifications', title: 'Certifications', text: certifications.join('; '), href: '/skills/' },
+  {
+    kind: 'certifications',
+    title: 'Certifications',
+    text: certifications.map((c) => (certificationMeta(c) ? `${c.name} (${certificationMeta(c)})` : c.name)).join('; '),
+    href: '/skills/',
+  },
   {
     kind: 'languages',
     title: 'Languages',

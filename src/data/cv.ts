@@ -1,7 +1,8 @@
 import { profile } from './profile';
 import { experience } from './experience';
 import { education } from './education';
-import { certifications, languages, skillGroups } from './skills';
+import { languages, skillGroups } from './skills';
+import { certifications, certificationsProofUrl } from './certifications';
 import { bayerStats, decisions, goldenTest, talks } from './contributions';
 
 const site = 'https://higormflima.github.io/cv';
@@ -35,7 +36,12 @@ export const cv = {
     endDate: item.end.slice(0, 4),
   })),
   skills: skillGroups.map((group) => ({ name: group.title, keywords: group.items })),
-  certificates: certifications.map((name) => ({ name })),
+  certificates: certifications.map((c) => ({
+    name: c.name,
+    ...(c.issuer ? { issuer: c.issuer } : {}),
+    ...(c.date ? { date: c.date } : {}),
+    url: c.verifyUrl ?? certificationsProofUrl,
+  })),
   languages: languages.map((item) => ({ language: item.name, fluency: item.level })),
   projects: [
     {

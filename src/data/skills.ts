@@ -25,14 +25,6 @@ export const skillGroups = [
   },
 ];
 
-export const certifications = [
-  'Programming Fundamentals: APIs and Web Services',
-  'Git Essential Training',
-  'ISO 9001:2015',
-  'Learn Databricks GenAI',
-  'Dataiku Advanced Designer',
-];
-
 export const languages = [
   { name: 'Portuguese', level: 'Native or Bilingual' },
   { name: 'English', level: 'Full Professional' },

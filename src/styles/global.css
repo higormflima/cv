@@ -136,6 +136,10 @@ kbd { display: inline-grid; min-width: 1.5rem; place-items: center; padding: .1r
 .skill-card .detail-list { display: grid; gap: .55rem; }
 .skill-card .detail-list li { color: var(--text-soft); font-size: .9rem; }
 .skill-card .detail-list li::before { margin-right: .5rem; color: var(--accent); font-family: var(--mono); content: '✓'; }
+.skill-card .cert-meta { display: block; margin-left: 1.3rem; color: var(--text-mute); font: .75rem var(--mono); }
+.skill-card .cert-verify { margin-left: 1.3rem; color: var(--accent); font: .75rem var(--mono); }
+.skill-card .cert-proof { margin: 1rem 0 0; font: .8rem var(--mono); }
+.skill-card .cert-proof a { color: var(--accent); }
 .language-list { display: grid !important; gap: .9rem; }
 .language-row { display: grid; gap: .4rem; }
 .language-row div { display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; }

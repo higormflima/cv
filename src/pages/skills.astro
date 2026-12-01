@@ -1,7 +1,8 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SkillGraph from '../components/SkillGraph.astro';
-import { certifications, languages, skillGroups } from '../data/skills';
+import { languages, skillGroups } from '../data/skills';
+import { certificationMeta, certifications, certificationsProofUrl } from '../data/certifications';
 
 const levels: Record<string, number> = { 'Native or Bilingual': 100, 'Full Professional': 88, 'Professional Working': 70, Elementary: 30 };
 ---
@@ -25,7 +26,16 @@ const levels: Record<string, number> = { 'Native or Bilingual': 100, 'Full Profe
       <section class="skill-card card" aria-labelledby="certifications-heading" data-reveal>
         <span class="card-number">05</span>
         <h2 id="certifications-heading">Certifications</h2>
-        <ul class="detail-list">{certifications.map((item) => <li>{item}</li>)}</ul>
+        <ul class="detail-list">
+          {certifications.map((c) => (
+            <li>
+              {c.name}
+              {certificationMeta(c) && <span class="cert-meta">{certificationMeta(c)}</span>}
+              {c.verifyUrl && <a class="cert-verify" href={c.verifyUrl} target="_blank" rel="noopener">Verify ↗</a>}
+            </li>
+          ))}
+        </ul>
+        <p class="cert-proof"><a href={certificationsProofUrl} target="_blank" rel="noopener">All credentials on LinkedIn ↗</a></p>
       </section>
       <section class="skill-card card" aria-labelledby="languages-heading" data-reveal>
         <span class="card-number">06</span>

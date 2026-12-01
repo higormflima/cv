@@ -131,11 +131,13 @@ Experienced in data transformation, analytics, data quality, data governance, me
 
 ## Certifications
 
-- Programming Fundamentals: APIs and Web Services
-- Git Essential Training
-- ISO 9001:2015
-- Learn Databricks GenAI
-- Dataiku Advanced Designer
+- Dataiku Advanced Designer — Dataiku Academy · 2024 (verify: https://verify.skilljar.com/c/zai6szgg4vx8)
+- Dataiku Core Designer — Dataiku Academy · 2023 (verify: https://verify.skilljar.com/c/7gzpeqk536ky)
+- Google Analytics: Manage GA4 Data and Learn to Read Reports — Google Skillshop · 2026
+- Data Analytics Literacy — Skill IQ: Proficient — Pluralsight · 2022
+- Data Visualization Literacy — Skill IQ: Proficient — Pluralsight · 2022
+
+Further courses (SQL, Power BI, Databricks, REST APIs, requirements analysis, process improvement): https://www.linkedin.com/in/higormflima/details/certifications/
 
 ## Languages
 
