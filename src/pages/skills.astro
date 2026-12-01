@@ -5,6 +5,7 @@ import { languages, skillGroups } from '../data/skills';
 import { certificationMeta, certifications, certificationsProofUrl } from '../data/certifications';
 
 const levels: Record<string, number> = { 'Native or Bilingual': 100, 'Full Professional': 88, 'Professional Working': 70, Elementary: 30 };
+const cardNumber = (offset: number) => String(skillGroups.length + offset).padStart(2, '0');
 ---
 
 <SiteLayout title="Skills | Higor Lima" description="An interactive knowledge graph of Higor Lima's skills, tools, certifications and languages, connected to the companies where they were used.">
@@ -24,7 +25,7 @@ const levels: Record<string, number> = { 'Native or Bilingual': 100, 'Full Profe
         </section>
       ))}
       <section class="skill-card card" aria-labelledby="certifications-heading" data-reveal>
-        <span class="card-number">05</span>
+        <span class="card-number">{cardNumber(1)}</span>
         <h2 id="certifications-heading">Certifications</h2>
         <ul class="detail-list cert-list" data-visible="4" tabindex="0" aria-label="Certifications (scrollable)">
           {certifications.map((c) => (
@@ -38,7 +39,7 @@ const levels: Record<string, number> = { 'Native or Bilingual': 100, 'Full Profe
         <p class="cert-proof"><a href={certificationsProofUrl} target="_blank" rel="noopener">All credentials on LinkedIn ↗</a></p>
       </section>
       <section class="skill-card card" aria-labelledby="languages-heading" data-reveal>
-        <span class="card-number">06</span>
+        <span class="card-number">{cardNumber(2)}</span>
         <h2 id="languages-heading">Languages</h2>
         <ul class="language-list">
           {languages.map((item) => (
