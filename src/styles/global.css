@@ -140,6 +140,11 @@ kbd { display: inline-grid; min-width: 1.5rem; place-items: center; padding: .1r
 .skill-card .cert-verify { margin-left: 1.3rem; color: var(--accent); font: .75rem var(--mono); }
 .skill-card .cert-proof { margin: 1rem 0 0; font: .8rem var(--mono); }
 .skill-card .cert-proof a { color: var(--accent); }
+.skill-card .cert-list { max-height: 17rem; padding-right: .75rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.skill-card .cert-list:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skill-card .cert-list:not(.at-end) { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
+.skill-card .cert-list::-webkit-scrollbar { width: 6px; }
+.skill-card .cert-list::-webkit-scrollbar-thumb { border-radius: 3px; background: var(--accent); }
 .language-list { display: grid !important; gap: .9rem; }
 .language-row { display: grid; gap: .4rem; }
 .language-row div { display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; }

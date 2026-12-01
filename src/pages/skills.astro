@@ -26,7 +26,7 @@ const levels: Record<string, number> = { 'Native or Bilingual': 100, 'Full Profe
       <section class="skill-card card" aria-labelledby="certifications-heading" data-reveal>
         <span class="card-number">05</span>
         <h2 id="certifications-heading">Certifications</h2>
-        <ul class="detail-list">
+        <ul class="detail-list cert-list" data-visible="4" tabindex="0" aria-label="Certifications (scrollable)">
           {certifications.map((c) => (
             <li>
               {c.name}
@@ -52,3 +52,19 @@ const levels: Record<string, number> = { 'Native or Bilingual': 100, 'Full Profe
     </div>
   </section>
 </SiteLayout>
+
+<script>
+  // Cap the certifications list at its first N items; the rest scroll.
+  const fit = () => {
+    document.querySelectorAll<HTMLElement>('.cert-list[data-visible]').forEach((list) => {
+      const last = list.children[Number(list.dataset.visible) - 1] as HTMLElement | undefined;
+      if (!last || list.children.length <= Number(list.dataset.visible)) return;
+      list.style.maxHeight = `${last.offsetTop - list.offsetTop + last.offsetHeight + 4}px`;
+      const atEnd = () => list.classList.toggle('at-end', list.scrollTop + list.clientHeight >= list.scrollHeight - 2);
+      atEnd();
+      list.onscroll = atEnd;
+    });
+  };
+  fit();
+  window.addEventListener('resize', fit);
+</script>
