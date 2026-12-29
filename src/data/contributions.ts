@@ -1,5 +1,6 @@
 /**
- * Structured, public-safe version of docs/bayer-contributions-report.md.
+ * Structured, public-safe version of docs/bayer-contributions-report.md
+ * and docs/bayer-contributions-report-2026-12.md.
  * Internal platform, project, team and event names are intentionally generic.
  */
 
@@ -45,7 +46,7 @@ export const missions: Mission[] = [
     start: '2026-07',
     end: null,
     roles: ['Contributor', 'Technical writer', 'Front-end contributor'],
-    delivered: 'Promoted enterprise-wide adoption of UCL (Unified Consumption Layer): wrote the UCL federated registry capability card and quick-start guide, and rebuilt the capability roadmap as a filterable release timeline.',
+    delivered: 'Promoted enterprise-wide adoption of UCL (Unified Consumption Layer): wrote the UCL federated registry capability card and quick-start guide, rebuilt the capability roadmap as a filterable release timeline, and walked teams outside Consumer Health through the semantic layer.',
   },
   {
     id: 'semantic-layer',
@@ -54,17 +55,17 @@ export const missions: Mission[] = [
     start: '2026-09',
     end: null,
     roles: ['Repo admin', 'Enablement lead', 'Reviewer'],
-    delivered: 'Set up repository governance, CI and the docs site, onboarded six teams, delivered the first pillar data products and wrote design proposals.',
+    delivered: 'Set up repository governance, CI and the docs site, onboarded six teams, delivered the first pillar data products, shipped the shared agent skills and a feedback loop from AI answers to metadata fixes, and wrote design proposals.',
   },
 ];
 
 export const bayerStats = [
-  { value: '37', label: 'pull requests merged', detail: '50 authored' },
-  { value: '48', label: 'issues authored', detail: 'user stories + acceptance criteria' },
-  { value: '19', label: 'code reviews', detail: 'on 11 pull requests' },
-  { value: '108', label: 'commits', detail: 'across 5 repositories' },
+  { value: '53', label: 'pull requests merged', detail: '69 authored' },
+  { value: '68', label: 'issues authored', detail: 'user stories + acceptance criteria' },
+  { value: '32', label: 'code reviews', detail: 'on 21 pull requests' },
+  { value: '148', label: 'commits', detail: 'across 5 repositories' },
   { value: '6', label: 'teams onboarded', detail: 'to the semantic layer' },
-  { value: '79', label: 'wiki pages cleaned', detail: '886 duplicated lines removed in one PR' },
+  { value: '3', label: 'agent skills shipped', detail: 'onboarding, creation guide, feedback review' },
 ];
 
 export const goldenTest = {
@@ -102,6 +103,8 @@ export const aiWorkflow = {
     'Posted a model-generated option analysis labelled as such, then argued my own position separately. It changed the recommendation.',
     'Tested an AI data product with AI: sent each golden question to the agent platform via MCP and compared answers and SQL with the golden set.',
     'Built a docs-site workflow diagram, CI workflows and infrastructure-as-code changes with Cursor agents, each PR carrying its own validation evidence.',
+    'Wrote a documentation rule for AI agents, then checked it on four fresh agent sessions before asking for approval.',
+    'Built a feedback-review skill with an agent: it reads tester feedback on AI answers, groups it by field, and proposes metadata fixes that an expert approves in a PR.',
   ],
 };
 
@@ -186,6 +189,60 @@ export const decisions: Decision[] = [
     why: 'Reviewers should click a link, not unzip a build.',
     role: 'Built the preview workflow and removed the old one.',
   },
+  {
+    id: 'ADR-009',
+    title: 'A simple shared skills folder before a full skills hub',
+    status: 'accepted',
+    context: 'Colleagues wanted to share agent skills, but the full hub in RFC-001 would take time to build and be hard to contribute to.',
+    decision: 'Skills live in one shared folder in the repository. A blocking CI check validates each skill’s frontmatter, and code owners review every change.',
+    why: 'Lowers the barrier to contribute. The full hub can come later if usage justifies it.',
+    role: 'Proposed it, set up the folder, check and review rules, and shipped the first three skills.',
+  },
+  {
+    id: 'ADR-010',
+    title: 'Only fixes leave the machine in the feedback loop',
+    status: 'accepted',
+    context: 'Tester feedback on AI answers contains names, free text and sometimes sensitive questions.',
+    decision: 'Feedback reports stay local and testers are pseudonymized. Only the proposed metadata fixes go into a PR, where an expert approves them field by field.',
+    why: 'Testers give honest feedback only if it cannot be traced back to them.',
+    role: 'Designed and built the review tool and skill, and ran the first review cycle.',
+  },
+  {
+    id: 'ADR-011',
+    title: 'Built-in feedback instead of spreadsheet test logs',
+    status: 'accepted',
+    context: 'Testers logged AI agent results in a spreadsheet form.',
+    decision: 'Use the agent platform’s built-in feedback controls and read the feedback with a script.',
+    why: 'Less effort for testers, and the feedback becomes machine-readable for the review cycle.',
+    role: 'My decision. I built the reader that turns the feedback into a review report.',
+  },
+  {
+    id: 'ADR-012',
+    title: 'AI agents follow the documentation rules too',
+    status: 'accepted',
+    context: 'The team took an older, tool-specific path out of the official workflow, but the docs and the AI agents that write them still pointed to it.',
+    decision: 'Remove it in four layers: switch the feature off by default, add a rule that agents read, add a CI warning, and clean up the old pages.',
+    why: 'Agents now write much of the documentation, so the rules have to apply to them as well.',
+    role: 'Implemented all four layers and tested the rule on fresh agent sessions.',
+  },
+  {
+    id: 'ADR-013',
+    title: 'A data product and its storage in one pull request',
+    status: 'accepted',
+    context: 'Storage for a new data product was created in a separate repository through three promotion PRs, which confused new users.',
+    decision: 'Move storage creation into the data product repository, so one PR creates both.',
+    why: 'One PR, one review, one deployment.',
+    role: 'Spotted the friction while onboarding a team, proposed the change and scoped the integration. The data architect migrated the deployment bundle.',
+  },
+  {
+    id: 'ADR-014',
+    title: 'Test before approving',
+    status: 'accepted',
+    context: 'Agent skills and rules can read well and still fail when an agent runs them.',
+    decision: 'Run a skill or rule end to end before approving it.',
+    why: 'An end-to-end run of a colleague’s skill surfaced four fixes before it reached users.',
+    role: 'Applied it as reviewer.',
+  },
 ];
 
 export interface Proposal {
@@ -200,13 +257,14 @@ export const proposals: Proposal[] = [
   {
     id: 'RFC-001',
     title: 'Agent Skills hub for the semantic layer',
-    status: 'pilot planned',
+    status: 'shipped, simplified',
     summary: 'A governed catalog of agent skills that helps stewards write metadata artifacts, published to an internal AI marketplace for Cursor, Claude Code and Copilot.',
     points: [
       'Each skill: a spec-compliant SKILL.md, a skill.yaml validated by JSON Schema, and a changelog.',
       'Blocking CI from day one: spec, policy, template sync, generated catalog, secret and size scans.',
       'Every authoring skill ends by running the engine’s own validators.',
       'Grounded in a survey of 8 public skill repositories.',
+      'Shipped in December as a simpler shared folder (ADR-009), with three skills.',
     ],
   },
   {
@@ -226,7 +284,8 @@ export const proposals: Proposal[] = [
 export const openIdeas = [
   'Ontology-grade quality checks (ROBOT, OWL reasoners): validate → explain → repair.',
   'Reusable glossaries across data products, like table dictionaries already are.',
-  'Removing tool-specific flows now that a single agent platform is the target.',
+  'A plain-language mode of the onboarding skill for business users.',
+  'A no-code way for business teams to create data products.',
 ];
 
 export const bayerTimeline = [
@@ -237,6 +296,7 @@ export const bayerTimeline = [
   { when: '2026-09', text: 'First metadata artifacts in the semantic layer engine; issue forms, PR template, feature → main' },
   { when: '2026-10', text: 'Joined the enablement squad; repo governance; interactive workflow diagram; pillar data product decision; IaC volumes in 3 environments; first talk' },
   { when: '2026-11', text: 'First 2 pillar data products deployed; golden queries 4/4; live docs previews; Week of Stars talk; RFC-001 and RFC-002' },
+  { when: '2026-12', text: 'Shared agent skills folder and 3 skills; feedback loop from AI answers to metadata fixes; agent documentation rules; capability roadmap merged; walkthroughs for teams outside Consumer Health' },
 ];
 
 export const talks = [
@@ -251,5 +311,11 @@ export const talks = [
     event: 'Week of Stars',
     date: 'November 2026',
     note: 'Showed how version-controlled documentation becomes AI-ready data products, published to UCL and queried by Talk-to-Data agents.',
+  },
+  {
+    title: 'Reusing the semantic layer across divisions',
+    event: 'Walkthroughs for teams outside Consumer Health',
+    date: 'November – December 2026',
+    note: 'Three sessions for teams outside Consumer Health, walking them through the docs-as-code workflow so they could reuse it.',
   },
 ];

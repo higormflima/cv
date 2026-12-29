@@ -52,9 +52,22 @@ const queries = Array.from({ length: goldenTest.total }, (_, i) => i < goldenTes
       <p>Passing is not the end: the three findings went back to the data steward as metadata fixes and better tests.</p>
     </section>
 
+    <section class="project-section" aria-labelledby="loop-heading">
+      <p class="eyebrow">Closing the loop</p>
+      <h2 id="loop-heading">From tester feedback to metadata fixes.</h2>
+      <p>Once business users started testing the agent, I replaced the spreadsheet test log with the agent platform’s built-in feedback and built a review tool and agent skill around it:</p>
+      <ol class="loop-steps">
+        <li>A script reads the feedback and writes a review report that stays on the reviewer’s machine, with testers pseudonymized.</li>
+        <li>The agent groups the comments by metadata field and proposes a fix for each one.</li>
+        <li>The fixes go into a pull request, and a subject-matter expert approves them field by field.</li>
+        <li>Testers get a list of questions to retest.</li>
+      </ol>
+      <p>In the first cycle, five fixes were approved and one was deferred.</p>
+    </section>
+
     <section class="project-section wide" aria-labelledby="numbers-heading">
       <p class="eyebrow">In numbers</p>
-      <h2 id="numbers-heading">Nine months of pull requests.</h2>
+      <h2 id="numbers-heading">Ten months of pull requests.</h2>
       <div class="stat-grid">
         {bayerStats.map((stat) => (
           <div class="stat card"><strong class="mono">{stat.value}</strong><span>{stat.label}</span><small>{stat.detail}</small></div>
@@ -71,6 +84,8 @@ const queries = Array.from({ length: goldenTest.total }, (_, i) => i < goldenTes
         <li>Onboarded six teams, including finance, manufacturing, an external partner and an unstructured-data squad, using a <em>minimum viable metadata</em> approach: about 10 core fields first, then iterate.</li>
         <li>Helped define the first data product built on unstructured documents, with semantics as metadata on document chunks.</li>
         <li>Built the docs site’s interactive workflow diagram, live PR previews and code-backed architecture diagrams, and set up repository governance with native GitHub controls.</li>
+        <li>Set up a shared, reviewed folder for agent skills and shipped three: an onboarding interview, a data product creation guide and the feedback review above.</li>
+        <li>Wrote documentation rules that AI agents follow too, enforced by a CI check and tested on fresh agent sessions.</li>
       </ul>
       <p><a class="text-link" href={`${base}/decisions/`}>Read the decisions behind this work →</a></p>
     </section>
@@ -90,6 +105,8 @@ const queries = Array.from({ length: goldenTest.total }, (_, i) => i < goldenTes
 
 <style>
   .wide { max-width: 960px; }
+  .loop-steps { display: grid; gap: .6rem; padding-left: 1.4rem; color: var(--text-soft); }
+  .loop-steps li::marker { color: var(--accent); content: counter(list-item) '. '; font-family: var(--mono); }
   .artifact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .6rem; margin-top: 1.25rem; }
   .artifact { display: grid; gap: .25rem; padding: .8rem .9rem; }
   .artifact code { color: var(--accent); font-size: .76rem; }
