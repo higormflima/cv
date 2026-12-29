@@ -296,7 +296,7 @@ export const bayerTimeline = [
   { when: '2026-09', text: 'First metadata artifacts in the semantic layer engine; issue forms, PR template, feature → main' },
   { when: '2026-10', text: 'Joined the enablement squad; repo governance; interactive workflow diagram; pillar data product decision; IaC volumes in 3 environments; first talk' },
   { when: '2026-11', text: 'First 2 pillar data products deployed; golden queries 4/4; live docs previews; Week of Stars talk; RFC-001 and RFC-002' },
-  { when: '2026-12', text: 'Shared agent skills folder and 3 skills; feedback loop from AI answers to metadata fixes; agent documentation rules; capability roadmap merged; walkthroughs for teams outside Consumer Health' },
+  { when: '2026-12', text: '5 data products deployed, 1 in expert review; shared agent skills folder and 3 skills; feedback loop from AI answers to metadata fixes; agent documentation rules; capability roadmap merged; walkthroughs for teams outside Consumer Health' },
 ];
 
 export const talks = [
