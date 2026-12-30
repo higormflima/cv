@@ -174,11 +174,12 @@ export const decisions: Decision[] = [
   },
   {
     id: 'ADR-007',
-    title: 'An informative roadmap without percentages',
+    title: 'A capability roadmap as a release timeline, without percentages',
     status: 'accepted',
-    context: 'An adoption dashboard was ranking business units against each other.',
-    decision: 'Replace percentages with short “published” cards linking to documentation, on a filterable quarter × architecture timeline.',
-    role: 'Implemented it and iterated through review.',
+    context: 'An adoption dashboard was ranking business units against each other, and visitors could not see what had been released, what was in progress and what came next.',
+    decision: 'Drop the percentages and redesign the roadmap as a quarter × architecture release timeline: counts of released, in-progress and planned capabilities that filter the view, architecture layer filters, a details drawer linking to capability documentation, and a list view on phones.',
+    why: 'A roadmap should inform, not rank. Placing each release on the architecture shows where it fits.',
+    role: 'Dropping the percentages was the squad’s direction, and I implemented it. I then designed and built the release timeline over two iterations, with tests. Squads confirmed the milestone texts.',
   },
   {
     id: 'ADR-008',
